@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div>
+        <h1>Registration Form</h1>
+        <form id="shorten-form" action="/" method="post">
+            <label for="url">Enter URL</label><br>
+            <input type="url" name="url" id="url" required><br>
+
+            <label for="shortCode">Custom Short URL (Optional)</label><br>
+            <input type="text" name="shortCode" id="shortCode"><br>
+
+            <button type="submit" id="btn">Shorten</button>
+        </form>
+
+        <h4>Shortened URLs</h4>
+        <ul>
+            <% links.map(({shortCode, url}) => { 
+                const truncatedURL = url.length >= 30 ? `${url.slice(0,30)}..` : url; 
+            %>
+                <li>
+                    <a href="/<%= shortCode %>" target="_blank">
+                        <%= host %>/<%= shortCode %>
+                    </a>
+                    - <%= truncatedURL %>
+                </li>
+            <% }) %>
+        </ul>
+    </div>
+</body>
+</html>
